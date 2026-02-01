@@ -1,0 +1,41 @@
+
+<script>
+    const noButton = document.getElementById("no");
+    const yesButton = document.getElementById("yes"); 
+    const gifDiv = document.getElementById("gif");
+
+    let yesSize = 1; // Starting scale (100%)
+
+    const moveButton = () => {
+        // 1. Move the "No" button
+        const x = Math.random() * (window.innerWidth - noButton.offsetWidth);
+        const y = Math.random() * (window.innerHeight - noButton.offsetHeight);
+        
+        noButton.style.left = x + "px";
+        noButton.style.top = y + "px";
+
+        // 2. Make the "Yes" button bigger!
+        yesSize += 0.2; // Increase scale by 0.2 each time
+        yesButton.style.transform = `scale(${yesSize})`;
+        
+        // Optional: Ensure the "Yes" button transition is smooth
+        yesButton.style.transition = "transform 0.3s ease";
+    };
+
+    // Desktop hover
+    noButton.addEventListener("mouseover", moveButton);
+
+    // Mobile touch
+    noButton.addEventListener("touchstart", (e) => {
+        e.preventDefault(); 
+        moveButton();
+    });
+
+    // Success action
+    yesButton.addEventListener("click", () => {
+        gifDiv.style.display = "block";
+        noButton.style.display = "none";
+        // Reset Yes button scale so it doesn't cover the GIF
+        yesButton.style.transform = "scale(1)"; 
+    });
+</script>
